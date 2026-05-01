@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <!-- ✅ REQUIRED for true edge-to-edge layout -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+
+    <meta name="theme-color" content="#020617" />
+
+    <style>
+      /* ✅ RESET EVERYTHING */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body,
+      #root {
+        height: 100%;
+        width: 100%;
+      }
+
+      body {
+        margin: 0;
+        padding: 0; /* ✅ IMPORTANT */
+        overscroll-behavior: none;
+        -webkit-tap-highlight-color: transparent;
+        background: #020617;
+
+        /* ✅ THIS FIXES THE MYSTERY TOP GAP ON MOBILE */
+        position: relative;
+      }
+    </style>
+
+    <title>crypto-dashboard</title>
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
