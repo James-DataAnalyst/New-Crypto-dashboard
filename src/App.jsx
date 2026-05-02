@@ -8,70 +8,68 @@ import Markets from "./components/dashboard/Markets";
 import QuickSwap from "./components/dashboard/QuickSwap";
 import PromoCard from "./components/dashboard/PromoCard";
 import TopSectionHeader from "./components/dashboard/TopSectionHeader";
-import { coins } from "./data/mockData";
 import Footer from "./components/layout/Footer";
+import { coins } from "./data/mockData";
 
 export default function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
-    <main className="relative min-h-screen bg-[#020617] overflow-hidden">
-      {/* 🔥 GRID BACKGROUND */}
-      <div className="pointer-events-none absolute inset-0 opacity-[0.035]">
+    <main className="relative min-h-dvh w-full bg-[#020617] overflow-x-hidden">
+      {/* Background */}
+      <div className="pointer-events-none fixed inset-0 opacity-[0.035]">
         <div
           className="
-            w-full h-full
+            h-full w-full
             bg-[linear-gradient(rgba(255,255,255,0.06)_1px,transparent_1px),
-                 linear-gradient(90deg,rgba(255,255,255,0.06)_1px,transparent_1px)]
+            linear-gradient(90deg,rgba(255,255,255,0.06)_1px,transparent_1px)]
             bg-[size:28px_28px]
           "
         />
       </div>
 
-      {/* 🔥 GLOBAL GLOW */}
-      <div className="pointer-events-none absolute inset-0">
-        <div className="absolute top-[-120px] left-[20%] w-[500px] h-[300px] bg-cyan-400/10 blur-[120px]" />
-        <div className="absolute bottom-[-100px] right-[10%] w-[400px] h-[250px] bg-violet-500/10 blur-[120px]" />
+      {/* Glow */}
+      <div className="pointer-events-none fixed inset-0 overflow-hidden">
+        <div className="absolute top-[-120px] left-[20%] h-[300px] w-[500px] bg-cyan-400/10 blur-[120px]" />
+        <div className="absolute bottom-[-100px] right-[10%] h-[250px] w-[400px] bg-violet-500/10 blur-[120px]" />
       </div>
 
-      {/* ✅ SCALE ONLY ON DESKTOP */}
-      <div className="px-4 pb-4 pt-0 md:p-6 md:scale-[0.85] md:origin-top-left md:w-[117%]">
-        <div className="relative w-full max-w-[1750px] 2xl:max-w-[1850px] mx-auto flex gap-6 items-stretch">
-          {/* Sidebar */}
+      {/* CONTENT */}
+      <div className="relative z-10 w-full px-4 py-4 lg:px-6 lg:py-6">
+        <div className="mx-auto flex w-full max-w-[1700px] items-stretch gap-6">
           <Sidebar open={sidebarOpen} setOpen={setSidebarOpen} />
 
-          <section
-            className="
-              flex-1 space-y-4
-              pt-[110px] lg:pt-0
-              pb-[90px] lg:pb-0
-              overflow-y-auto
-            "
-          >
-            {/* Topbar */}
+          {/* MAIN */}
+          <section className="min-w-0 flex-1 flex flex-col">
             <Topbar setSidebarOpen={setSidebarOpen} />
 
-            <TopSectionHeader />
+            {/* IMPORTANT FIXES HERE */}
+            <div className="flex-1 space-y-6 pt-[110px] lg:pt-6 pb-14 lg:pb-0">
+              {/* ↑ pb-10 fixes mobile cutoff */}
 
-            {/* TOP GRID */}
-            <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 items-stretch px-4 md:px-0">
-              <BalanceCard />
+              <TopSectionHeader />
 
-              <div className="lg:col-span-3 grid grid-cols-1 md:grid-cols-3 gap-6">
-                {coins.map((coin) => (
-                  <CoinCard key={coin.name} coin={coin} />
-                ))}
+              <div className="grid grid-cols-1 gap-6 lg:grid-cols-5">
+                <BalanceCard />
+
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-3 lg:col-span-3">
+                  {coins.map((coin) => (
+                    <CoinCard key={coin.name} coin={coin} />
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+                <Markets />
+                <QuickSwap />
+                <PromoCard />
               </div>
             </div>
 
-            {/* BOTTOM GRID */}
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch auto-rows-fr px-4 md:px-0">
-              <Markets />
-              <QuickSwap />
-              <PromoCard />
+            {/* Footer stays visible always */}
+            <div className="pt-2 pb-4 lg:pb-0">
+              <Footer />
             </div>
-
-            <Footer />
           </section>
         </div>
       </div>

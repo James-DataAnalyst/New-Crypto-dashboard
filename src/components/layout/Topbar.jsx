@@ -63,8 +63,10 @@ export default function Topbar({ setSidebarOpen }) {
       {/* ================= MOBILE (FIXED PROPERLY) ================= */}
       <div
         className="
-    lg:hidden fixed top-0 left-0 right-0 z-40
-    pt-[env(safe-area-inset-top)]   /* ✅ ADD THIS */
+    lg:hidden fixed top-0 left-0 right-0 z-50
+    !top-0
+    !mt-0
+    !pt-0
     px-4 pb-4
     bg-[linear-gradient(180deg,#070B14_0%,#04070D_100%)]
     border-b border-white/[0.05]

@@ -86,7 +86,7 @@ export default function TopSectionHeader() {
       </div>
 
       {/* ================= MOBILE ================= */}
-      <div className="lg:hidden w-full space-y-4">
+      <div className="lg:hidden w-full space-y-4 px-4">
         {/* BALANCE */}
         <div>
           <p className="text-white/40 text-xs mb-1 flex items-center gap-2">
