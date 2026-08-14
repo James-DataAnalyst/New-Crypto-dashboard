@@ -13,8 +13,17 @@ export default function Topbar({ setSidebarOpen }) {
         shadow-[0_10px_40px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.04)]
       "
       >
+        {/* LEFT — 4SIGHT LOGO */}
+        <div className="flex items-center">
+          <img
+            src="/4sight-logo.png"
+            alt="4Sight Metrics"
+            className="w-[140px] h-auto object-contain"
+          />
+        </div>
+
         {/* LEFT */}
-        <div className="flex items-center gap-3">
+        {/* <div className="flex items-center gap-3">
           <div className="relative">
             <img
               src="/avatar.png"
@@ -33,7 +42,7 @@ export default function Topbar({ setSidebarOpen }) {
               </span>
             </div>
           </div>
-        </div>
+        </div> */}
 
         {/* CENTER */}
         <div className="flex-1 flex justify-center">
@@ -78,29 +87,46 @@ export default function Topbar({ setSidebarOpen }) {
         <div className="flex items-center justify-between">
           {/* LEFT */}
           <div className="flex items-center gap-3">
-            {/* ✅ FIX: hamburger INSIDE layout (not floating) */}
             <button
+              type="button"
               onClick={() => setSidebarOpen(true)}
+              aria-label="Open navigation menu"
               className="p-2 rounded-lg bg-white/[0.05]"
             >
               <Menu size={18} className="text-white" />
             </button>
 
-            {/* Avatar */}
-            <div className="relative">
+            <img
+              src="/4sight-logo.png"
+              alt="4Sight Metrics"
+              className="w-[115px] h-auto object-contain"
+            />
+          </div>
+          {/* LEFT */}
+          {/* <div className="flex items-center gap-3"> */}
+          {/* ✅ FIX: hamburger INSIDE layout (not floating) */}
+          {/* <button
+              onClick={() => setSidebarOpen(true)}
+              className="p-2 rounded-lg bg-white/[0.05]"
+            >
+              <Menu size={18} className="text-white" />
+            </button> */}
+
+          {/* Avatar */}
+          {/* <div className="relative">
               <img
                 src="/avatar.png"
                 className="w-9 h-9 rounded-full object-cover border border-white/10"
               />
               <div className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-green-500 rounded-full border border-[#020617]" />
-            </div>
+            </div> */}
 
-            {/* Name */}
-            <div className="leading-tight">
+          {/* Name */}
+          {/* <div className="leading-tight">
               <p className="text-white text-sm font-medium">James Isaac</p>
               <span className="text-xs text-white/40">JamesDev23</span>
             </div>
-          </div>
+          </div> */}
 
           {/* RIGHT */}
           <div className="flex items-center gap-2">
